@@ -686,7 +686,7 @@ SMODS.Joker{
 SMODS.Joker{
     key = "chonkreep",
     atlas = 'grasslanderJoker',
-    config = { extra = {reduction = 0.25, odds = 4}},
+    config = { extra = {xblindsize = 0.5, odds = 2}},
     pos = { x = 3, y = 2 },
     rarity = 3,
     cost = 8,
@@ -701,50 +701,38 @@ SMODS.Joker{
             card.ability.extra.score_display = G.GAME.blind.chips
         end
         if context.individual and context.cardarea == G.play and context.other_card:get_edition() then
-            --[[
-            local joker_to_destroy = nil
-            if not context.blueprint and SMODS.pseudorandom_probability(card, 'gl_chonkreep', 1, card.ability.extra.odds) then
-                local destructable_jokers = {}
-                for i = 1, #G.jokers.cards do
-                    if G.jokers.cards[i] ~= card and not SMODS.is_eternal(G.jokers.cards[i], card) and not G.jokers.cards[i].getting_sliced then
-                        destructable_jokers[#destructable_jokers + 1] =
-                            G.jokers.cards[i]
-                    end
-                end
-                joker_to_destroy = pseudorandom_element(destructable_jokers, 'gl_chonkreep_destroy')
-            end]]
-            
-            local reduction = G.GAME.blind.chips * card.ability.extra.reduction
-            local new_chip_value = G.GAME.blind.chips * (1 - card.ability.extra.reduction)
-            G.GAME.blind.chips = new_chip_value
+            local effects = {{xblindsize = card.ability.extra.xblindsize}}
 
-            local card_to_destroy = nil
             if not context.blueprint then
+                local card_to_destroy = nil
+
                 if SMODS.pseudorandom_probability(card, 'gl_chonkreep', 1, card.ability.extra.odds) then
                     card_to_destroy = context.other_card
                     card_to_destroy.getting_sliced = true
                 end
+
+                if card_to_destroy then
+                    effects[#effects+1] = {
+                        func = function() -- This is for timing purposes, everything here runs after the message
+                            G.E_MANAGER:add_event(Event({
+                                func = function()
+                                    if card_to_destroy then
+                                        SMODS.destroy_cards(card_to_destroy, nil, true)
+                                    end
+                                    return true
+                                end
+                            }))
+                        end
+                    }
+                end
             end
             
-            return {
-                message = localize{type = 'variable', key='gl_chonkreep', vars={reduction}},
-                func = function() -- This is for timing purposes, everything here runs after the message
-                    G.GAME.blind.chip_text = number_format(new_chip_value)
-                    G.E_MANAGER:add_event(Event({
-                        func = function()
-                            if card_to_destroy then
-                                SMODS.destroy_cards(card_to_destroy, nil, true)
-                            end
-                            return true
-                        end
-                    }))
-                end
-            }
+            return SMODS.merge_effects(effects)
         end
     end,
     loc_vars = function(self, info_queue, card)
         local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "gl_chonkreep") -- Gives the chances for Logobreak. Modified by Oops All Sixes
-        return { vars = {card.ability.extra.reduction,numerator,denominator}}
+        return { vars = {card.ability.extra.xblindsize,numerator,denominator}}
     end
 }
 

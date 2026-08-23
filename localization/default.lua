@@ -462,10 +462,10 @@ return {
             j_grasslanders_chonkreep = {
                 name = "Chonkreep",
                 text = {
-                    "Scored cards with an {C:attention}Edition",
-                    "reduce Blind size by {C:red}X#1#{},",
-                    "but have a {C:green}#2# in #3#{} chance to",
-                    "be destroyed"
+                    "Played cards with an {C:attention}Edition{}",
+                    "reduce {C:attention}Blind Size{} by half,",
+                    "but have a {C:green}#2# in #3#{} chance",
+                    "to be destroyed"
                 },
             },
 
@@ -745,7 +745,6 @@ return {
 
         v_dictionary = {
             gl_cocotom_countdown = '#1# left',
-            gl_chonkreep = '-#1# Requirement',
             gl_junklake = '#1# Caught!',
             gl_wallkerip_warning = "Hand contains #1# different suits",
             gl_jawtrap_warning = 'Play only 1 hand type this round [#1#]',

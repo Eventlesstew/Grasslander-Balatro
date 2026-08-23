@@ -112,14 +112,15 @@ grasslanders.extra_tabs = function()
 }
 end
 
-for _,v in pairs({
-    'grasslanderJokers',
-    'clackerblinds',
-    'elementDecks',
-    'kaizochallenges'
-}) do
-    grasslanders.config[v] = (type(grasslanders.config[v]) == 'number' and grasslanders.config[v]) or 2 
+local function default_value(setting, default)
+    grasslanders.config[setting] = (type(grasslanders.config[setting]) == 'number' and grasslanders.config[setting]) or default
 end
+
+default_value('grasslanderJokers',2)
+default_value('elementDecks',2)
+default_value('clackerblinds',3)
+default_value('kaizochallenges',3)
+grasslanders:save_config()
 
 assert(SMODS.load_file("items/game_globals.lua"))()
 assert(SMODS.load_file("items/multirank.lua"))()
