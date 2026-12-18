@@ -18,7 +18,6 @@ G.FUNCS.joker_config = function(option_node)
     grasslanders:save_config()
 end
 
-
 G.FUNCS.deck_config = function(option_node)
     grasslanders.config.elementDecks = option_node.cycle_config.current_option
     grasslanders:save_config()
@@ -116,6 +115,9 @@ local function default_value(setting, default)
     grasslanders.config[setting] = (type(grasslanders.config[setting]) == 'number' and grasslanders.config[setting]) or default
 end
 
+function grasslanders.calculate(self, context)
+
+end
 default_value('grasslanderJokers',2)
 default_value('elementDecks',2)
 default_value('clackerblinds',3)

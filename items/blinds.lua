@@ -1277,9 +1277,7 @@ SMODS.Blind {
                     v:juice_up()
                 end
                 shakeBlind()
-            end
-
-            if context.hand_drawn and not context.first_hand_drawn then
+            elseif context.hand_drawn then
                 blind.triggered = true
                 local debuffed_jokers = {}
                 for _,v in ipairs(G.jokers.cards) do

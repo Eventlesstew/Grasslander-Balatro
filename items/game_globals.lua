@@ -120,7 +120,9 @@ function grasslanders.reset_game_globals(run_start)
     reset_grasslanders_santile_card()
 end
 
+local grasslanders_calculate_ref = grasslanders.calculate
 function grasslanders.calculate(self, context)
+    grasslanders_calculate_ref(self,context)
     if context.after then
         gl_reroll_hands()
         G.GAME.current_round.plingit_hand = context.scoring_name

@@ -1412,7 +1412,7 @@ SMODS.Joker{
 
 SMODS.Joker{
     key = "emmie",
-    config = { extra = {active = true}},
+    config = { extra = {active = false}},
     pos = { x = 2, y = 5 },
     rarity = 2,
     cost = 7,
@@ -1420,30 +1420,9 @@ SMODS.Joker{
     eternal_compat=true,
     perishable_compat=true,
     unlocked = true,
-     
     effect=nil,
     soul_pos=nil,
     atlas = 'grasslanderJoker',
-
-    -- Emmie's function is done through a Hook, this specifies whether she is active or not
-    calculate = function(self,card,context)
-
-        -- Resets Emmie
-        if context.end_of_round and context.main_eval then
-            card.ability.extra.active = true
-        end
-
-        -- Causes Emmie to shake until straight played or round ended
-        if context.first_hand_drawn then
-            local eval = function() return card.ability.extra.active or (context.end_of_round and context.main_eval) end
-            juice_card_until(card, eval, true)
-        end
-
-        -- Makes Emmie stop her effect after straight played
-        if (context.before and next(context.poker_hands['Straight'])) then
-            card.ability.extra.active = false
-        end
-    end,
 }
 
 local smods_shortcut_ref  = SMODS.shortcut
@@ -1455,6 +1434,36 @@ function SMODS.shortcut()
         end
     end
     return smods_shortcut_ref()
+end
+
+local grasslanders_calculate_ref = grasslanders.calculate
+function grasslanders.calculate(self, context)
+    grasslanders_calculate_ref(self, context)
+    if context.first_hand_drawn then
+        local emmie = SMODS.find_card('j_grasslanders_emmie', true)
+        for _,v in ipairs(emmie) do
+            v.ability.extra.active = true
+            local eval = function() return v.ability.extra.active end
+            juice_card_until(v, eval, true)
+        end
+    end
+
+    if (context.before and next(context.poker_hands['Straight'])) then
+        local emmie = SMODS.find_card('j_grasslanders_emmie')
+        for _,v in ipairs(emmie) do
+            if v.ability.extra.active then
+                v.ability.extra.active = false
+                break
+            end
+        end
+    end
+
+    if context.round_eval then
+        local emmie = SMODS.find_card('j_grasslanders_emmie', true)
+        for _,v in ipairs(emmie) do
+            v.ability.extra.active = false
+        end
+    end
 end
 
 local card_stop_drag_ref = Card.stop_drag
