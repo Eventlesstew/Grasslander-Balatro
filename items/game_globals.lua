@@ -205,8 +205,17 @@ end
 
 local add_to_pool_ref = SMODS.add_to_pool
 SMODS.add_to_pool = function(prototype_obj, args)
-    if grasslanders.config.clackerblinds >= 3 and prototype_obj.key:sub(1, 2) == "bl" and not prototype_obj.original_mod then
-        return false
+
+    if prototype_obj.key:sub(1, 2) == "bl" then
+        if grasslanders.config.clackerblinds >= 3 then
+            if 
+                (not (prototype_obj.key == "bl_small" or prototype_obj.key == "bl_big")) and
+                prototype_obj.key:sub(1, 2) == "bl" and
+                not prototype_obj.original_mod
+            then
+                return false
+            end
+        end
     end
 
     if 
@@ -218,9 +227,21 @@ SMODS.add_to_pool = function(prototype_obj, args)
         end
     end
 
-    return add_to_pool_ref(prototype_obj, args)
+    local result = add_to_pool_ref(prototype_obj, args)
+
+
+    return result
 end
 
+local get_new_blind_ref = SMODS.get_new_blind
+SMODS.get_new_blind = function(blind_type)
+    if G.GAME.modifiers.gl_boss_rush then
+        if blind_type == "small" or blind_type == "big" then
+            blind_type = "boss"
+        end
+    end
+    return get_new_blind_ref(blind_type)
+end
 --[[
 function G.FUNCS.gl_showGrasslanderJokers(e)
     G.ACTIVE_MOD_UI = SMODS.Mods["grasslanders"]

@@ -71,7 +71,7 @@ grasslanders.extra_tabs = function()
         nodes = {
             {n = G.UIT.C, config = {align = "cl", minw = G.ROOM.T.w*0, padding = 0.04 }, nodes = {
                 create_option_cycle({ref_table = grasslanders.config, ref_value = "grasslanderJokers", opt_callback = 'joker_config', w = 4,
-                    current_option = grasslanders.config.clackerblinds,
+                    current_option = grasslanders.config.grasslanderJokers,
                     label = localize('gl_options_grasslanders'),
                     options = {
                         localize('gl_options_off'),
@@ -79,7 +79,7 @@ grasslanders.extra_tabs = function()
                     },
                 }),
                 create_option_cycle({ref_table = grasslanders.config, ref_value = "elementDecks", opt_callback = 'deck_config', w = 4,
-                    current_option = grasslanders.config.clackerblinds,
+                    current_option = grasslanders.config.elementDecks,
                     label = localize('gl_options_elements'),
                     options = {
                         localize('gl_options_off'),

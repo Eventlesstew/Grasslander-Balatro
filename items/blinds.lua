@@ -907,12 +907,8 @@ SMODS.Blind {
     boss_colour = HEX("70242e"),
     calculate = function(self, blind, context)
         if not blind.disabled then
-            if context.setting_blind then
-                blind.only_hand = false
-            end
-
             if context.debuff_hand then
-                local will_destroy = blind.effect.only_hand and blind.effect.only_hand ~= context.scoring_name
+                local will_destroy = blind.effect.only_hand and (blind.effect.only_hand ~= context.scoring_name)
                 
                 local destructable_jokers = {}
                 if will_destroy then
@@ -921,27 +917,34 @@ SMODS.Blind {
                             destructable_jokers[#destructable_jokers + 1] = G.jokers.cards[i]
                         end
                     end
+                    if #destructable_jokers <= 0 then
+                        will_destroy = false
+                    end
                 end
 
                 if context.check then
-                    if will_destroy and #destructable_jokers > 0 then
+                    if will_destroy then
                         grasslanders.alert_debuff(localize('gl_jawtrap_warning'), localize{type = 'variable',key = 'gl_jawtrap_warning',vars = {blind.effect.only_hand}})
                     else
                         grasslanders.alert_debuff()
                     end
                 else
-                    local joker_to_destroy = pseudorandom_element(destructable_jokers, 'gl_jawtrap')
+                    if will_destroy then
+                        local joker_to_destroy = pseudorandom_element(destructable_jokers, 'gl_jawtrap')
 
-                    if joker_to_destroy then
-                        blind.triggered = true
-                        joker_to_destroy.getting_sliced = true
-                        G.E_MANAGER:add_event(Event({
-                            func = function()
-                                joker_to_destroy:start_dissolve({ G.C.RED }, nil, 1.6)
-                                return true
-                            end
-                        }))
-                        shakeBlind()
+                        if joker_to_destroy then
+                            blind.triggered = true
+                            joker_to_destroy.getting_sliced = true
+                            G.E_MANAGER:add_event(Event({
+                                func = function()
+                                    joker_to_destroy:start_dissolve({ G.C.RED }, nil, 1.6)
+                                    return true
+                                end
+                            }))
+                            shakeBlind()
+                        end
+                    else
+                        blind.effect.only_hand = context.scoring_name
                     end
                 end
             end
@@ -1443,10 +1446,6 @@ SMODS.Blind {
     mult = 2,
     boss = {min = 1, max = 4},
     boss_colour = HEX("607f5c"),
-    in_pool = function()
-        local result = (1 <= G.GAME.round_resets.ante) and (G.GAME.round_resets.ante <= 4)
-        return result
-    end,
     calculate = function(self, blind, context)
         if not blind.disabled then
             if context.debuff_hand and not context.check then

@@ -235,9 +235,9 @@ return {
             bl_grasslanders_jawtrap = {
                 name = "The Jawtrap",
                 text = {
-                    "Destroys a random",
-                    "Joker if more than 1",
-                    "hand type is played",
+                    "Play only 1 hand type",
+                    "this round. Otherwise",
+                    "destroys a random Joker",
                 },
             },
             bl_grasslanders_silentflash = {
