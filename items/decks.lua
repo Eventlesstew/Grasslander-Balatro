@@ -56,7 +56,7 @@ SMODS.Back {
     atlas = "grasslanderDecks",
     pos = { x = 2, y = 0 },
     unlocked = false,
-    config = { ante_scaling = 0.75 },
+    config = { ante_scaling = 0.5 },
     apply = function(self, back)
         G.GAME.modifiers.gl_boss_rush = true
     end,

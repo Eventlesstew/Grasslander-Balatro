@@ -373,11 +373,11 @@ SMODS.Blind {
     calculate = function(self, blind, context)
         if not blind.disabled then
             if context.setting_blind then
-                blind.var_penalty = 0
+                blind.effect.var_penalty = 0
             end
-            if context.before and #context.full_hand >= 5 then
+            if context.pre_discard then
                 blind.triggered = true
-                blind.var_penalty = blind.var_penalty + 1
+                blind.effect.var_penalty = blind.effect.var_penalty + 1
                 G.hand:change_size(-1)
                 shakeBlind()
                 delay(0.4)
@@ -386,14 +386,14 @@ SMODS.Blind {
     end,
 
     disable = function(self)
-        if G.GAME.blind.var_penalty then
-            G.hand:change_size(G.GAME.blind.var_penalty)
+        if G.GAME.blind.effect.var_penalty then
+            G.hand:change_size(G.GAME.blind.effect.var_penalty)
         end
     end,
     defeat = function(self)
         if not G.GAME.blind.disabled then
-            if G.GAME.blind.var_penalty then
-                G.hand:change_size(G.GAME.blind.var_penalty)
+            if G.GAME.blind.effect.var_penalty then
+                G.hand:change_size(G.GAME.blind.effect.var_penalty)
             end
         end
     end

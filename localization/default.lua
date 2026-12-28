@@ -111,8 +111,8 @@ return {
             bl_grasslanders_crawler = {
                 name = "The Crawler",
                 text = {
-                    "Playing 5 cards reduces",
-                    "your hand size by 1"
+                    "-1 Hand Size",
+                    "on each Discard"
                 },
             },
             bl_grasslanders_woeslop = {
