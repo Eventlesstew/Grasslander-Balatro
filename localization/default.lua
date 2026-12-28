@@ -813,6 +813,8 @@ return {
             gl_options_grasslanders = 'Grasslander Jokers',
             gl_options_clackerblindtitle = 'Clacker Blinds',
             gl_options_challenges = 'Challenges',
+            gl_options_mod_badge = 'Mod Badges',
+            gl_options_mod_badge_noblind = 'Not on Boss Blinds',
             gl_options_elements = 'Decks',
             gl_options_off = 'Off',
             gl_options_on = 'On',

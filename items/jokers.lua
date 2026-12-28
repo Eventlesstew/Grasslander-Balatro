@@ -80,7 +80,7 @@ SMODS.Joker{
 
     calculate = function(self,card,context)
         if context.joker_main then -- Triggers when scored
-            if G.GAME.blind.boss then -- Checks if you're on a Boss Blind
+            if G.GAME.blind.boss then--get_type() == "Boss" then -- Checks if you're on a Boss Blind
                 return {
                     mult = card.ability.extra.mult, 
                 }

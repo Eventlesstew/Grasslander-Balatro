@@ -5,6 +5,23 @@ SMODS.Atlas {
     py = 32
 }
 
+function string_split (inputstr, sep)
+   -- if sep is null, set it as space
+   if sep == nil then
+      sep = '%s'
+   end
+   -- define an array
+   local t={}
+   -- split string based on sep   
+   for str in string.gmatch(inputstr, '([^'..sep..']+)') 
+   do
+      -- insert the substring in table
+      table.insert(t, str)
+   end
+   -- return the array
+   return t
+end
+
 -- Changes the hand used by all Anjellyze and Concrab Jokers
 local function gl_reroll_hands()
     local _poker_hands = {}
@@ -159,6 +176,12 @@ function grasslanders.calculate(self, context)
     then
         grasslanders.alert_debuff(false)
     end
+
+    if context.setting_blind then
+        if G.GAME.modifiers.gl_boss_rush then
+            G.GAME.blind.boss = true
+        end
+    end
 end
 
 function grasslanders.alert_debuff(title, text)
@@ -247,3 +270,32 @@ function G.FUNCS.gl_showGrasslanderJokers(e)
     G.ACTIVE_MOD_UI = SMODS.Mods["grasslanders"]
     G.FUNCS.your_collection_jokers(e)
 end]]
+
+local create_mod_badges_ref = SMODS.create_mod_badges
+SMODS.create_mod_badges = function(obj, badges)
+    local valid = true
+
+    if obj and obj.key then
+        local split_key = string_split(obj.key, "_")
+        
+        if split_key[2] == "grasslanders" then
+            if (
+                grasslanders.config.mod_badge == 1 or
+                (split_key[1] == "bl" and grasslanders.config.mod_badge == 2)
+            ) then
+                valid = false
+            end
+        end
+    end
+    
+    if valid then
+        create_mod_badges_ref(obj, badges)
+    end
+end
+
+local HUD_blind_badge_ref = G.FUNCS.HUD_blind_badge
+G.FUNCS.HUD_blind_badge = function(e)
+    if not (grasslanders.config.mod_badge == 2) then
+        return HUD_blind_badge_ref(e)
+    end
+end

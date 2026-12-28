@@ -33,6 +33,11 @@ G.FUNCS.challenge_config = function(option_node)
     grasslanders:save_config()
 end
 
+G.FUNCS.mod_badge_config = function(option_node)
+    grasslanders.config.mod_badge = option_node.cycle_config.current_option
+    grasslanders:save_config()
+end
+
 -- Config Tab
 grasslanders.config_tab = function()
 	return {
@@ -48,6 +53,15 @@ grasslanders.config_tab = function()
             {n = G.UIT.C, config = { align = "cl", minw = G.ROOM.T.w*0, padding = 0.04 }, nodes = {
                 create_toggle({label = localize('gl_options_hornetrix'), ref_table = grasslanders.config, ref_value = "althornetrix", callback = function() grasslanders:save_config() end}),
                 create_toggle({label = localize('gl_options_vanillaChallenges'), ref_table = grasslanders.config, ref_value = "vanillaChallenges", callback = function() grasslanders:save_config() end}),
+                create_option_cycle({ref_table = grasslanders.config, ref_value = "mod_badge", opt_callback = 'mod_badge_config', w = 4,
+                    current_option = grasslanders.config.mod_badge,
+                    label = localize('gl_options_mod_badge'),
+                    options = {
+                        localize('gl_options_off'),
+                        localize('gl_options_mod_badge_noblind'),
+                        localize('gl_options_on'),
+                    },
+                }),
                 UIBox_button({label = {localize('gl_options_apply')}, minw = 3.5, button = 'restart_game_smods'}),
             }},
 		}
@@ -122,6 +136,7 @@ default_value('grasslanderJokers',2)
 default_value('elementDecks',2)
 default_value('clackerblinds',3)
 default_value('kaizochallenges',3)
+default_value('mod_badge',2)
 grasslanders:save_config()
 
 assert(SMODS.load_file("items/game_globals.lua"))()

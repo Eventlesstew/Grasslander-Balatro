@@ -56,7 +56,7 @@ SMODS.Back {
     atlas = "grasslanderDecks",
     pos = { x = 2, y = 0 },
     unlocked = false,
-    config = { ante_scaling = 0.5 },
+    config = { ante_scaling = 0.75 },
     apply = function(self, back)
         G.GAME.modifiers.gl_boss_rush = true
     end,
@@ -78,3 +78,25 @@ SMODS.Back {
         return false
     end
 }
+
+
+local blind_get_type_ref = Blind.get_type
+function Blind:get_type()
+    if self and self.in_blind and G.GAME.modifiers.gl_boss_rush then
+        return 'Boss'
+    end
+    
+    return blind_get_type_ref(self)
+end
+
+--[[
+local blind_is_type_ref = Blind.is_type
+function Blind:is_type(blind_type)
+    local current_blind_type = blind_is_type_ref(blind_type)
+    print(current_blind_type)
+    if G.GAME.modifiers.gl_boss_rush and blind_type == "Boss" then
+        return true
+    end
+
+    return current_blind_type
+end]]
